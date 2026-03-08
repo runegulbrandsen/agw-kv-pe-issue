@@ -13,3 +13,9 @@ But you need to have the key vault Private DNS Zone connected to the Virtual Net
 But, this doesn't work, and you can see this in the `AZKVAuditLogs` table that a `SecretGet` against the certificate in the Key Vault will give a `ResultDescription` of `Connection is not an approved private link and caller was ignored because bypass is not set to 'AzureServices' and PublicNetworkAccess is set to 'Disabled'.` and the `CalleripAddress` is an Azure infrastructure public ip, which states that the only way to do this is to bypass Azure Services.
 
 The documentation actually indirectly confirms this since the steps it refers to is actually 4, not 3 and the last step IS `Select Yes to allow trusted services to bypass the Key Vault's firewall.` and thereby acutally bypassing any of the information boxes in the documenation stating that the private endpoitn solution works.
+
+## How to deploy
+
+```sh
+az deployment sub create -n agw-kv-issue -l swedencentral -f main.bicep -p workload=agw-kv-issue
+```
